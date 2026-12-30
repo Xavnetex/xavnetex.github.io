@@ -134,6 +134,17 @@ function Stack({ tr }: Props) {
 const symbols = [Globe, Braces, Fingerprint, Box, Database, Reply];
 function Architecture({ tr }: Props) {
   const [index, set] = useState(0);
+  const [expired, toggle] = useState(false);
+  const denied = expired && index >= 2;
+  const current = denied && index > 2 ? 5 : index;
+  const sample = [
+    "GET /me",
+    "GET /me → profile",
+    expired ? "session → expired" : "session → user_id = 42",
+    "profile.read → allowed",
+    "SELECT name FROM users WHERE id = :id",
+    expired ? '401 · {"error":"unauthorized"}' : '200 · {"name":"Haktan"}',
+  ];
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = section.current!;
@@ -163,18 +174,27 @@ function Architecture({ tr }: Props) {
     <section id="architecture" ref={section} className="scene">
       <div className="pin container">
         <div className="eyebrow">
-          03 / {tr ? "Backend mimarisi" : "Backend architecture"}
+          06 / {tr ? "Backend mimarisi" : "Backend architecture"}
         </div>
         <h2>
-          {tr ? "Bir isteğin yolculuğu" : "Inside a request"}
+          {tr ? "Sistemin içinde" : "Inside the system"}
           <em>.</em>
         </h2>
-        <ol className="flow">
+        <ol className="flow" data-expired={expired}>
           {steps.map((item, i) => {
             const Icon = symbols[i];
             return (
-              <li key={i} className={i <= index ? "lit" : ""}>
-                <button aria-pressed={index === i} onClick={() => move(i)}>
+              <li
+                key={i}
+                className={
+                  i <= current && (!expired || i < 3 || i === 5) ? "lit" : ""
+                }
+              >
+                <button
+                  aria-pressed={current === i}
+                  disabled={expired && (i === 3 || i === 4)}
+                  onClick={() => move(i)}
+                >
                   <Icon />
                   <span>{item[+tr]}</span>
                 </button>
@@ -188,9 +208,25 @@ function Architecture({ tr }: Props) {
         </ol>
         <div className="readout">
           <div className="meta">
-            0{index + 1} / 06 <ArrowRight size={16} /> {steps[index][+tr]}
+            0{current + 1} / 06 <ArrowRight size={16} /> {steps[current][+tr]}
           </div>
-          <p>{steps[index][2 + +tr]}</p>
+          <div aria-live="polite">
+            <p>
+              {denied
+                ? tr
+                  ? "Oturum süresi doldu. İstek veritabanına ulaşmadan reddedilir."
+                  : "The session expired. The request is rejected before reaching the database."
+                : steps[current][2 + +tr]}
+            </p>
+            <code>{sample[current]}</code>
+          </div>
+          <button
+            className="session"
+            aria-pressed={expired}
+            onClick={() => toggle(!expired)}
+          >
+            {tr ? "Süresi dolmuş oturum" : "Expired session"}
+          </button>
         </div>
       </div>
     </section>
@@ -202,7 +238,7 @@ function Security({ tr }: Props) {
     <section id="security" className="scene">
       <div className="container pin">
         <div className="eyebrow">
-          04 / {tr ? "Siber güvenlik" : "Cybersecurity"}
+          07 / {tr ? "Güvenlik yaklaşımım" : "Security mindset"}
         </div>
         <h2>
           {tr
@@ -222,6 +258,9 @@ function Security({ tr }: Props) {
               />
             ))}
             <LockKeyhole />
+            <b className="layer-id">
+              0{index + 1} / 0{principles.length}
+            </b>
             <span className="encrypted">GET /me</span>
             <span className="encrypted cipher">•••••••</span>
             <span className="integrity">
@@ -314,7 +353,7 @@ export function Terminal({ tr, open }: Props & { open: () => void }) {
     <section id="terminal">
       <div className="container">
         <div className="eyebrow">
-          05 / {tr ? "Etkileşimli terminal" : "Interactive terminal"}
+          {tr ? "Etkileşimli terminal" : "Interactive terminal"}
         </div>
         <h2>
           {tr ? "Komut satırı" : "Command line"}
