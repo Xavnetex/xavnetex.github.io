@@ -12,6 +12,8 @@ export function useMotion(active: (s: string) => void, tr: boolean) {
       document.querySelectorAll<HTMLElement>(".story span"),
     );
     const stage = document.querySelector<HTMLElement>(".stage")!;
+    const rig = stage.querySelector<HTMLElement>(".rig")!;
+    const storyHeight = () => document.querySelector("h2.story")!.clientHeight;
     const cursor = document.getElementById("cursor")!;
     let raf = 0,
       y = scrollY,
@@ -22,23 +24,33 @@ export function useMotion(active: (s: string) => void, tr: boolean) {
       raf = 0;
       const h = innerHeight;
       const still = reduced();
+      const states = sections.map((s) => {
+        const r = s.getBoundingClientRect();
+        const pin = s.firstElementChild as HTMLElement;
+        const range = r.height - pin.offsetHeight;
+        const pinned =
+          !still && range > 1 && getComputedStyle(pin).position === "sticky";
+        return { s, r, pinned, p: pinned ? clamp(-r.top / range) : 1 };
+      });
+      const titleHeight = storyHeight();
+      const zoom = Math.max(
+        innerWidth / (rig.offsetWidth * 0.55),
+        h / (rig.offsetHeight * 0.45),
+      );
       root.style.setProperty(
         "--progress",
         String(scrollY / Math.max(1, root.scrollHeight - h)),
       );
       let id = "home";
-      for (const s of sections) {
-        const r = s.getBoundingClientRect();
+      for (const { s, r, pinned, p } of states) {
         if (r.top < h * 0.45) id = s.id;
         if (r.top > h || r.bottom < 0) continue;
-        const pin = s.firstElementChild as HTMLElement;
-        const range = r.height - pin.offsetHeight;
-        const pinned =
-          !still && range > 1 && getComputedStyle(pin).position === "sticky";
-        const p = pinned ? clamp(-r.top / range) : 1;
         s.style.setProperty("--p", String(s.id === "home" && !pinned ? 0 : p));
         if (s.id === "home") {
-          s.toggleAttribute("data-hidden", pinned && p > 0.445);
+          const travel = pinned ? clamp(p / 0.62) : 0;
+          const ease = travel * travel * (3 - 2 * travel);
+          rig.style.setProperty("--zoom", String(zoom ** ease));
+          s.toggleAttribute("data-hidden", pinned && p > 0.43);
           s.style.setProperty(
             "--speed",
             String(Math.min(1, Math.abs(y - scrollY) / 60)),
@@ -57,10 +69,7 @@ export function useMotion(active: (s: string) => void, tr: boolean) {
         if (s.id === "about") {
           const reveal = still
             ? 1
-            : clamp(
-                (h * 0.82 - r.top) /
-                  (h * 0.65 + s.querySelector("h2")!.clientHeight * 0.45),
-              );
+            : clamp((h * 0.82 - r.top) / (h * 0.65 + titleHeight * 0.45));
           words.forEach(
             (w, i) =>
               (w.style.opacity = String(
@@ -130,7 +139,11 @@ export function drawNetwork(canvas: HTMLCanvasElement) {
   }
   const section = canvas.closest("section")!;
   const small = innerWidth < 720 || navigator.hardwareConcurrency <= 4;
+  const high = !small && navigator.hardwareConcurrency >= 10;
   const side = small ? 3 : 4;
+  let quality = small ? 1 : high ? 1.75 : 1.3;
+  let samples = 0,
+    elapsed = 0;
   const cells = Array.from({ length: side ** 3 }, (_, i) =>
     [i % side, Math.floor(i / side) % side, Math.floor(i / side ** 2)].map(
       (v) => v - (side - 1) / 2,
@@ -145,20 +158,35 @@ export function drawNetwork(canvas: HTMLCanvasElement) {
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   function schedule() {
     const progress = Number(section.style.getPropertyValue("--p"));
-    if (visible && !media.matches && progress >= 0.08) {
+    if (visible && !document.hidden && !media.matches && progress >= 0.36) {
       if (!raf) raf = requestAnimationFrame(frame);
     } else {
       cancelAnimationFrame(raf);
-      raf = 0;
+      raf = last = 0;
     }
   }
   function frame(t: number) {
     raf = requestAnimationFrame(frame);
-    if (t - last < (small ? 32 : 15)) return;
+    if (last) {
+      elapsed += t - last;
+      if (++samples === 60) {
+        const avg = elapsed / samples;
+        quality = Math.max(
+          0.75,
+          Math.min(
+            small ? 1 : high ? 1.75 : 1.3,
+            quality + (avg > 19 ? -0.25 : avg < 10 ? 0.1 : 0),
+          ),
+        );
+        elapsed = samples = 0;
+      }
+    }
     last = t;
     const progress = Number(section.style.getPropertyValue("--p"));
     const p = clamp((progress - 0.28) * 1.24);
-    const size = Math.round(canvas.clientWidth * (small ? 1 : 1.45));
+    const size = Math.round(
+      canvas.clientWidth * Math.min(devicePixelRatio, quality),
+    );
     if (canvas.width !== size) canvas.width = canvas.height = size;
     const c = ctx!;
     c.clearRect(0, 0, size, size);
@@ -238,9 +266,11 @@ export function drawNetwork(canvas: HTMLCanvasElement) {
   const changes = new MutationObserver(schedule);
   changes.observe(section, { attributes: true, attributeFilter: ["style"] });
   media.addEventListener("change", schedule);
+  document.addEventListener("visibilitychange", schedule);
   observer.observe(canvas);
   return () => {
     observer.disconnect();
+    document.removeEventListener("visibilitychange", schedule);
     changes.disconnect();
     media.removeEventListener("change", schedule);
     cancelAnimationFrame(raf);

@@ -1,34 +1,171 @@
-#home{height:210svh}
-.stage{position:sticky;top:0;height:100svh;min-height:340px;overflow:clip;isolation:isolate;background:#050507}
-.rig{position:absolute;left:50%;top:46%;width:min(112vw,176svh);aspect-ratio:1.8;transform-origin:50% 44%;transform:translate(-50%,-44%) perspective(1600px) rotateX(calc(var(--y)*-3deg)) rotateY(calc(var(--x)*4deg));container-type:inline-size}
-.studio{width:100%;height:100%;mask-image:linear-gradient(transparent,#000 14%,#000 92%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
-.glass{position:absolute;inset:17.8% 22.22% 29.8%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding-bottom:3%;animation:develop .85s ease-out both}
-.signature{width:3.5cqw;height:auto;margin-bottom:1.45cqw;filter:drop-shadow(0 0 14px #488aff)}
-.glass h1{font:600 6cqw/1.1 var(--display);letter-spacing:-.07em}
-.glass h2{font:500 1.79cqw/1.3 var(--display);letter-spacing:-.025em;margin:.85cqw 0 .55cqw}
-.glass p{font-size:1.14cqw;color:#c0cde2;line-height:1.5}
-.bottom{bottom:3%;z-index:1}
-.portal{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
-.portal canvas{position:absolute;width:min(90vw,86svh);aspect-ratio:1}
-.portal span{position:relative;font:500 clamp(26px,5vw,96px) var(--display);letter-spacing:-.05em;text-shadow:0 2px 16px #000}
-@keyframes develop{from{opacity:0;translate:0 12px}}
-@media(max-aspect-ratio: 6/5){
-.rig{width: min(159vw,175svh);height:min(112vw,82svh)}
-.glass h1{font-size:6.2cqw}
-.glass h2{font-size:2.3cqw}
-.glass p{font-size:1.9cqw;max-width:90%}
+#home {
+  height: 210svh;
 }
-@media(max-width:720px) and (orientation:portrait){
-.rig{width:166vw;height:min(145vw,71svh)}
-.signature{width:6cqw;margin-bottom:3cqw}
-.glass h2{font-size:2.9cqw;max-width:80%;margin:2cqw 0}
-.glass p{font-size:2.2cqw;max-width:75%}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 340px;
+  overflow: clip;
+  isolation: isolate;
+  background: #050507;
 }
-@media(max-height:500px){
-.rig{top:51%;width:168svh}
-.glass p{font-size:1.6cqw}
-.glass h2{font-size:2.25cqw}
+.rig {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(112vw, 176svh);
+  aspect-ratio: 1.8;
+  transform-origin: 50% 44%;
+  transform: translate(-50%, -44%) scale(var(--zoom, 1)) perspective(1600px)
+    rotateX(calc(var(--y) * -3deg * max(0, 1 - var(--p) * 3)))
+    rotateY(calc(var(--x) * 4deg * max(0, 1 - var(--p) * 3)));
+  container-type: inline-size;
 }
-@media(prefers-reduced-motion:reduce){
-#home{height:auto}.stage{position:relative}.portal{display:none}.glass{animation:none}
+.studio {
+  width: 100%;
+  height: 100%;
+  mask-image:
+    linear-gradient(transparent, #000 14%, #000 92%, transparent),
+    linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+.glass {
+  position: absolute;
+  inset: 17.8% 22.22% 29.8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding-bottom: 3%;
+  opacity: calc(1.5 - var(--p) * 4);
+  animation: develop 0.85s ease-out both;
+}
+.signature {
+  width: 3.5cqw;
+  height: auto;
+  margin-bottom: 1.45cqw;
+  filter: drop-shadow(0 0 14px #488aff);
+}
+.glass h1 {
+  font: 600 6cqw/1.1 var(--display);
+  letter-spacing: -0.07em;
+}
+.glass h2 {
+  font: 500 1.79cqw/1.3 var(--display);
+  letter-spacing: -0.025em;
+  margin: 0.85cqw 0 0.55cqw;
+}
+.glass p {
+  font-size: 1.14cqw;
+  color: #c0cde2;
+  line-height: 1.5;
+}
+.bottom {
+  bottom: 3%;
+  z-index: 1;
+}
+.portal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: calc((var(--p) - 0.36) * 4);
+  background: radial-gradient(ellipse, #0b2250, #050507 72%);
+}
+.portal canvas {
+  position: absolute;
+  width: min(90vw, 86svh);
+  aspect-ratio: 1;
+}
+.portal span {
+  position: relative;
+  font: 500 clamp(26px, 5vw, 96px) var(--display);
+  letter-spacing: -0.05em;
+  text-shadow: 0 2px 16px #000;
+}
+@keyframes develop {
+  from {
+    translate: 0 12px;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .rig {
+    width: min(159vw, 175svh);
+    height: min(112vw, 82svh);
+  }
+  .glass h1 {
+    font-size: 6.2cqw;
+  }
+  .glass h2 {
+    font-size: 2.3cqw;
+  }
+  .glass p {
+    font-size: 1.9cqw;
+    max-width: 90%;
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .rig {
+    width: 166vw;
+    height: min(145vw, 71svh);
+  }
+  .signature {
+    width: 6cqw;
+    margin-bottom: 3cqw;
+  }
+  .glass h2 {
+    font-size: 2.9cqw;
+    max-width: 80%;
+    margin: 2cqw 0;
+  }
+  .glass p {
+    font-size: 2.2cqw;
+    max-width: 75%;
+  }
+}
+@media (max-height: 500px) {
+  .rig {
+    top: 51%;
+    width: 168svh;
+  }
+  .glass p {
+    font-size: 1.6cqw;
+  }
+  .glass h2 {
+    font-size: 2.25cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+  }
+  .portal {
+    display: none;
+  }
+  .glass {
+    animation: none;
+  }
+}
+
+#home[data-hidden] :is(.glass, .bottom) {
+  visibility: hidden;
+}
+.rig {
+  opacity: calc((0.72 - var(--p)) * 9);
+}
+.portal canvas {
+  height: min(90vw, 86svh);
+  mask-image: radial-gradient(black 48%, transparent 72%);
+}
+.portal span {
+  opacity: calc((var(--p) - 0.57) * 5);
+}
+#home:not([data-hidden]) .bottom:focus-within {
+  opacity: 1;
 }

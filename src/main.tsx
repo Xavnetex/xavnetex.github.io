@@ -13,7 +13,6 @@ import {
   ChevronDown,
   SquareTerminal,
   Search,
-
 } from "lucide-react";
 import { useMotion, drawNetwork } from "./motion";
 import { Experiences, Terminal } from "./sections";
@@ -53,16 +52,44 @@ function Hero({ tr }: { tr: boolean }) {
   return (
     <section id="home">
       <div className="stage">
-<div className="rig">
-<img className="studio" src="/studio-2400.webp" srcSet="/studio-1200.webp 1200w, /studio-2400.webp 2400w" sizes="(max-width: 720px) 166vw, 112vw" fetchPriority="high" alt="" width="2400" height="1333"/>
-<div className="glass">
-<img className="signature" src="/hy.svg" alt="" width="64" height="42"/>
-<h1>{tr?"Merhaba, ben Haktan":"Hi, I'm Haktan"}<em>.</em></h1>
-<h2>Backend {tr?"Geliştirme":"Development"} <em>&amp;</em> {tr?"Siber Güvenlik":"Cybersecurity"}</h2>
-<p>{tr?"Güvenilir sistemler geliştiriyorum. Önceliğim güvenlik.":"Building reliable systems. Thinking security first."}</p>
-</div>
-</div>
-<div className="portal" aria-hidden="true"><canvas ref={canvas}/><span>{tr?"Dünyama hoş geldin":"Enter my world"}</span></div>
+        <div className="rig">
+          <img
+            className="studio"
+            src="/studio-2400.webp"
+            srcSet="/studio-1200.webp 1200w, /studio-2400.webp 2400w"
+            sizes="(max-width: 720px) 166vw, 112vw"
+            fetchPriority="high"
+            alt=""
+            width="2400"
+            height="1333"
+          />
+          <div className="glass">
+            <img
+              className="signature"
+              src="/hy.svg"
+              alt=""
+              width="64"
+              height="42"
+            />
+            <h1>
+              {tr ? "Merhaba, ben Haktan" : "Hi, I'm Haktan"}
+              <em>.</em>
+            </h1>
+            <h2>
+              Backend {tr ? "Geliştirme" : "Development"} <em>&amp;</em>{" "}
+              {tr ? "Siber Güvenlik" : "Cybersecurity"}
+            </h2>
+            <p>
+              {tr
+                ? "Güvenilir sistemler geliştiriyorum. Önceliğim güvenlik."
+                : "Building reliable systems. Thinking security first."}
+            </p>
+          </div>
+        </div>
+        <div className="portal" aria-hidden="true">
+          <canvas ref={canvas} />
+          <span>{tr ? "Dünyama hoş geldin" : "Enter my world"}</span>
+        </div>
         <div className="bottom container">
           <a href="#about">
             <span className="mouse" />
@@ -180,7 +207,6 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = tr ? "tr" : "en";
     preference("lang", document.documentElement.lang);
-
   }, [tr]);
   useEffect(() => {
     if (menu)
@@ -252,7 +278,6 @@ function App() {
   ));
   return (
     <>
-
       <a className="skip" href="#about">
         {tr ? "İçeriğe geç" : "Skip intro"}
       </a>
