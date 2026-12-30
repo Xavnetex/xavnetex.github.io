@@ -1,3 +1,4 @@
+import { Road } from "./journey";
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -39,11 +40,13 @@ function Git() {
 const ids = [
   "home",
   "about",
+  "passion",
   "stack",
   "architecture",
   "security",
   "projects",
   "terminal",
+  "road",
   "contact",
 ];
 function Hero({ tr }: { tr: boolean }) {
@@ -116,13 +119,16 @@ function Contact({ tr }: { tr: boolean }) {
             <img key={i} alt="" width="64" height="42" src="/hy.svg" />
           ))}
         </div>
-        <div className="eyebrow">{tr ? "İletişim" : "Contact"}</div>
+        <div className="eyebrow">10 / {tr ? "İletişim" : "Contact"}</div>
         <h2>
-          {tr
-            ? "Birlikte güvenli sistemler geliştirelim"
-            : "Let's Build Something Secure"}
+          {tr ? "Üretmeye devam edeceğim" : "I will keep building"}
           <em>.</em>
         </h2>
+        <p className="endline">
+          {tr
+            ? "Tutkuyla şekillendim. Dayanmak için inşa edildim."
+            : "Forged by passion. Built to endure."}
+        </p>
         <div className="mail">
           <a href={"mailto:" + email}>{email}</a>
           <button
@@ -186,21 +192,25 @@ function App() {
     ? [
         "Ana Sayfa",
         "Hakkımda",
+        "Hikâyem",
         "Teknolojiler",
         "Mimari",
         "Güvenlik",
         "Projeler",
         "Terminal",
+        "Hedeflerim",
         "İletişim",
       ]
     : [
         "Home",
         "About",
+        "My story",
         "Tech Stack",
         "Architecture",
         "Security",
         "Projects",
         "Terminal",
+        "Goals",
         "Contact",
       ];
   useMotion(setActive, tr);
@@ -290,7 +300,11 @@ function App() {
           >
             <img src="/hy.svg" alt="" height="42" width="50" />
           </a>
-          <nav className={menu ? "open" : ""}>{links}</nav>
+          <nav className={menu ? "open" : ""}>
+            {links.filter(
+              (link) => !["passion", "road"].includes(String(link.key)),
+            )}
+          </nav>
           <div className="tools">
             <button
               aria-label={tr ? "TR — Dil" : "EN — Language"}
@@ -358,6 +372,7 @@ function App() {
             palette.current?.showModal();
           }}
         />
+        <Road tr={tr} />
         <Contact tr={tr} />
       </main>
       <dialog

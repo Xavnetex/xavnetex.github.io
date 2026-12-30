@@ -53,3 +53,54 @@ export function Passion({ tr }: { tr: boolean }) {
     </section>
   );
 }
+
+const goals = [
+  [
+    "Become a strong backend developer",
+    "Güçlü bir backend geliştiricisi olmak",
+  ],
+  ["Specialize in cybersecurity", "Siber güvenlik alanında uzmanlaşmak"],
+  [
+    "Build secure systems that scale",
+    "Güvenli ve ölçeklenebilir sistemler geliştirmek",
+  ],
+  [
+    "Study distributed systems and software architecture",
+    "Dağıtık sistemleri ve yazılım mimarisini öğrenmek",
+  ],
+  [
+    "Create software products of my own",
+    "Kendi yazılım ürünlerimi geliştirmek",
+  ],
+  ["Contribute to open source", "Açık kaynak projelerine katkıda bulunmak"],
+  [
+    "Work on international software projects",
+    "Uluslararası yazılım projelerinde yer almak",
+  ],
+  [
+    "Keep learning and refining my technical skills",
+    "Sürekli öğrenmek ve teknik yeteneklerimi geliştirmek",
+  ],
+  [
+    "Leave a lasting mark on technology",
+    "Teknoloji dünyasında kalıcı bir iz bırakmak",
+  ],
+];
+export function Road({ tr }: { tr: boolean }) {
+  return (
+    <section id="road">
+      <div className="container">
+        <div className="eyebrow">09 / {tr ? "Hedeflerim" : "My goals"}</div>
+        <h2>
+          {tr ? "Önümdeki yol" : "The road ahead"}
+          <em>.</em>
+        </h2>
+        <ol>
+          {goals.map(([en, turkish]) => (
+            <li key={en}>{tr ? turkish : en}</li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
