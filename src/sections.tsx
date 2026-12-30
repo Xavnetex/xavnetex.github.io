@@ -1,3 +1,4 @@
+import { Passion } from "./journey";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowRight,
@@ -243,6 +244,7 @@ export function Experiences({ tr, story }: Props & { story: string }) {
   return (
     <>
       <About tr={tr} story={story} />
+      <Passion tr={tr} />
       <Stack tr={tr} />
       <Architecture tr={tr} />
       <Security tr={tr} />

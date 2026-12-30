@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+<defs>
+<linearGradient id="steel" x2=".8" y2="1">
+<stop stop-color="#314968"/><stop offset=".28" stop-color="#d4edff"/><stop offset=".46" stop-color="#4d6487"/><stop offset=".67" stop-color="#effaff"/><stop offset="1" stop-color="#132846"/>
+</linearGradient>
+<pattern id="grain" width="6" height="4" patternUnits="userSpaceOnUse"><path stroke="#101825" opacity=".25" d="M0 3h6"/></pattern>
+<g id="trace" fill="none" stroke="#438afa" stroke-width="2">
+<path d="M177 298l-48-48v-79l-28-28v-35m76 215-75-75v-32l-41-41m101 158-42-42H56m108-34-12-12V140"/>
+<g fill="#9adcff"><circle cx="101" cy="104" r="5"/><circle cx="58" cy="172" r="4"/><circle cx="52" cy="291" r="4"/><circle cx="152" cy="136" r="4"/></g></g>
+</defs>
+<use href="#trace"/><use href="#trace" transform="translate(400) scale(-1 1)"/>
+<path fill="url(#steel)" d="M200 12l28 83-8 234-20 16-20-16-8-234Z"/>
+<path fill="#132949" d="M200 19l20 81-8 219-12 17Z"/>
+<path fill="url(#grain)" d="M200 12l28 83-8 234-20 16-20-16-8-234Z"/>
+<path fill="#60ceff" d="M200 65l4 208-4 43-4-43Z"/>
+<path fill="url(#steel)" d="M80 318l100 20 20-15 20 15 100-20-27 24-79 17-3 88 9 15-20 26-20-26 9-15-3-88-79-17Z"/>
+<path fill="#091736" d="M190 364h20v80h-20zM178 344l22-17 22 17-22 19Z"/>
+<path fill="#65cfff" d="M190 344l10-10 10 10-10 10Z"/>
+<path stroke="#558ae1" stroke-width="4" d="M190 387l20-10m-20 25 20-10m-20 25 20-10m-20 25 20-10"/>
+</svg>

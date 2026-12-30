@@ -61,7 +61,7 @@ export function useMotion(active: (s: string) => void, tr: boolean) {
             90,
           );
         }
-        if (s.id === "contact")
+        if (s.id === "contact" || s.id === "passion")
           s.style.setProperty(
             "--join",
             String(still ? 1 : clamp((1 - r.top / h) * 1.12)),
@@ -86,7 +86,7 @@ export function useMotion(active: (s: string) => void, tr: boolean) {
         }
       }
       y = scrollY;
-      active(id);
+      active(id === "passion" ? "about" : id === "road" ? "projects" : id);
     }
     function schedule() {
       if (!raf) raf = requestAnimationFrame(render);

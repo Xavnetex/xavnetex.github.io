@@ -671,3 +671,57 @@ dialog a:focus-visible {
   margin: 2rem 0 0 auto;
   font-size: clamp(17px, 1.35vw, 26px);
 }
+
+#passion {
+  background:
+    radial-gradient(ellipse at 25% 50%, #0e254a, transparent 43%),
+    linear-gradient(#070a11, var(--bg));
+}
+.forge {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: 6vw;
+  padding-block: 15svh;
+  align-items: start;
+}
+.forge figure {
+  position: sticky;
+  top: 18svh;
+  text-align: center;
+  margin: 0;
+}
+.forge img {
+  width: min(100%, 47svh);
+  height: auto;
+  transform: translateY(calc((1 - var(--join)) * 54px));
+  filter: drop-shadow(0 0 16px #187fff55);
+}
+.forge figcaption,
+.forge strong {
+  font: 500 clamp(12px, 1vw, 19px) var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #95c6ff;
+}
+.forge p {
+  margin: 1.3em 0;
+  color: #c2c9d6;
+}
+.forge p:last-of-type {
+  font: 500 clamp(24px, 2.35vw, 46px)/1.24 var(--display);
+  letter-spacing: -0.045em;
+  color: white;
+}
+@media (max-width: 760px) {
+  .forge {
+    display: block;
+    padding-block: 64px;
+  }
+  .forge figure {
+    position: static;
+    margin-bottom: 60px;
+  }
+  .forge img {
+    max-width: 240px;
+  }
+}
