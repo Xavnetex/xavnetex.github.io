@@ -13,7 +13,7 @@ import {
   ChevronDown,
   SquareTerminal,
   Search,
-  UserRound,
+
 } from "lucide-react";
 import { useMotion, drawNetwork } from "./motion";
 import { Experiences, Terminal } from "./sections";
@@ -22,6 +22,7 @@ import { github, email, bio } from "./content";
 import "./style.css";
 import "./scenes.css";
 import "./responsive.css";
+import "./studio.css";
 
 function Git() {
   return (
@@ -52,59 +53,16 @@ function Hero({ tr }: { tr: boolean }) {
   return (
     <section id="home">
       <div className="stage">
-        <div className="art" aria-hidden="true">
-          <img
-            fetchPriority="high"
-            srcSet="/core-800.webp 800w, /core.webp 1280w"
-            sizes="(max-width: 820px) min(92vw, 50vh), min(57vw, 88vh, 1120px)"
-            src="/core.webp"
-            alt=""
-            width="1280"
-            height="1280"
-          />
-          <canvas ref={canvas} />
-          <div className="glow" />
-        </div>
-        <div className="container hero">
-          <div className="eyebrow">
-            {tr ? "Yazılım Geliştirici" : "Software Developer"}
-          </div>
-          <h1 aria-label="Haktan Yürür">
-            {["HAKTAN", "YÜRÜR"].map((word, i) => (
-              <span key={word}>
-                {[...word].map((c, j) => (
-                  <i
-                    key={j}
-                    style={{ animationDelay: (j + i * 4) * 45 + "ms" }}
-                  >
-                    {c}
-                  </i>
-                ))}
-                {i === 1 && <b>.</b>}
-              </span>
-            ))}
-          </h1>
-          <h2>
-            Backend {tr ? "Geliştirme" : "Development"} <em>&</em>{" "}
-            {tr ? "Siber Güvenlik" : "Cybersecurity"}
-          </h2>
-          <p>
-            {tr
-              ? "Güvenilir sistemler geliştiriyorum. Önceliğim güvenlik."
-              : "Building reliable systems. Thinking security first."}
-          </p>
-          <div className="actions">
-            <a className="btn primary" href="#projects">
-              <Git />
-              {tr ? "Projelerimi Keşfet" : "Explore My Work"}
-              <ArrowUpRight />
-            </a>
-            <a className="btn" href="#about">
-              <UserRound />
-              {tr ? "Hakkımda" : "About Me"}
-            </a>
-          </div>
-        </div>
+<div className="rig">
+<img className="studio" src="/studio-2400.webp" srcSet="/studio-1200.webp 1200w, /studio-2400.webp 2400w" sizes="(max-width: 720px) 166vw, 112vw" fetchPriority="high" alt="" width="2400" height="1333"/>
+<div className="glass">
+<img className="signature" src="/hy.svg" alt="" width="64" height="42"/>
+<h1>{tr?"Merhaba, ben Haktan":"Hi, I'm Haktan"}<em>.</em></h1>
+<h2>Backend {tr?"Geliştirme":"Development"} <em>&amp;</em> {tr?"Siber Güvenlik":"Cybersecurity"}</h2>
+<p>{tr?"Güvenilir sistemler geliştiriyorum. Önceliğim güvenlik.":"Building reliable systems. Thinking security first."}</p>
+</div>
+</div>
+<div className="portal" aria-hidden="true"><canvas ref={canvas}/><span>{tr?"Dünyama hoş geldin":"Enter my world"}</span></div>
         <div className="bottom container">
           <a href="#about">
             <span className="mouse" />
@@ -180,9 +138,9 @@ function Contact({ tr }: { tr: boolean }) {
     </section>
   );
 }
-function preference(key: "lang" | "visited", value?: string) {
+function preference(key: "lang", value?: string) {
   try {
-    const store = key === "lang" ? localStorage : sessionStorage;
+    const store = localStorage;
     if (value !== undefined) store.setItem("hy:" + key, value);
     return store.getItem("hy:" + key);
   } catch {
@@ -196,7 +154,7 @@ function App() {
     [lang, choose] = useState(false),
     [query, search] = useState("");
   const palette = useRef<HTMLDialogElement>(null);
-  const [intro] = useState(() => !preference("visited") && !location.hash);
+
   const names = tr
     ? [
         "Ana Sayfa",
@@ -222,7 +180,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = tr ? "tr" : "en";
     preference("lang", document.documentElement.lang);
-    preference("visited", "1");
+
   }, [tr]);
   useEffect(() => {
     if (menu)
@@ -294,11 +252,7 @@ function App() {
   ));
   return (
     <>
-      {intro && (
-        <div className="intro" aria-hidden="true">
-          <img src="/hy.svg" alt="" height="42" width="64" />
-        </div>
-      )}
+
       <a className="skip" href="#about">
         {tr ? "İçeriğe geç" : "Skip intro"}
       </a>
