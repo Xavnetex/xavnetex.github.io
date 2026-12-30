@@ -94,10 +94,7 @@ function Hero({ tr }: { tr: boolean }) {
               : "Building reliable systems. Thinking security first."}
           </p>
           <div className="actions">
-            <a
-              className="btn primary"
-              href="#projects"
-            >
+            <a className="btn primary" href="#projects">
               <Git />
               {tr ? "Projelerimi Keşfet" : "Explore My Work"}
               <ArrowUpRight />
