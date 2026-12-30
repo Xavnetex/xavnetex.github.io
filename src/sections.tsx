@@ -77,10 +77,10 @@ function Stack({ tr }: Props) {
       <div className="pin container split">
         <div className="copy">
           <div className="eyebrow">
-            02 / {tr ? "Teknolojiler" : "Tech stack"}
+            05 / {tr ? "Teknolojiler" : "Tech stack"}
           </div>
           <h2>
-            {tr ? "Teknoloji evrenim" : "Technology universe"}
+            {tr ? "Araçlarım" : "My arsenal"}
             <em>.</em>
           </h2>
           <p>
@@ -88,6 +88,10 @@ function Stack({ tr }: Props) {
               ? "Eğitimim boyunca tanıştığım diller ve geliştirme araçları."
               : "Languages and tools I’ve explored through my studies."}
           </p>
+          <a className="concepts" href="#security">
+            {tr ? "Güvenlik kavramları" : "Security concepts"}{" "}
+            <ArrowRight size={16} />
+          </a>
         </div>
         <div className="universe">
           <div className="orbits" aria-hidden="true">

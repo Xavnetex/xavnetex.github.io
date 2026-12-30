@@ -725,3 +725,11 @@ dialog a:focus-visible {
     max-width: 240px;
   }
 }
+.concepts {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #98c4ff;
+  font-size: 15px;
+}
