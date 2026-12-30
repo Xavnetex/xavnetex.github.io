@@ -28,12 +28,19 @@ function About({ tr, story }: Props & { story: string }) {
   return (
     <section id="about">
       <div className="container">
-        <div className="eyebrow">01 / {tr ? "Hakkımda" : "About me"}</div>
+        <div className="eyebrow">
+          03 / {tr ? "Ben kimim?" : "Who I am"} · İzmir, Türkiye
+        </div>
         <h2 className="story">
           {story.split(" ").map((w, i) => (
             <span key={i}>{w} </span>
           ))}
         </h2>
+        <p className="purpose">
+          {tr
+            ? "Backend geliştirme, siber güvenlik ve yazılım mimarisiyle ilgileniyorum. Amacım yalnızca çalışan kod yazmak değil, güvenli, sürdürülebilir, anlaşılabilir ve geliştirilebilir sistemler oluşturmak. Öğrenmeyi, üretmeyi ve kendimi geliştirmeyi hayatımın bir parçası olarak görüyorum."
+            : "My interests are backend development, cybersecurity and software architecture. I want to build secure systems that people can understand, maintain and extend. Learning, creating and improving are part of my everyday life."}
+        </p>
         <div className="timeline">
           {timeline.map((item, i) => (
             <button key={i} aria-pressed={i === index} onClick={() => set(i)}>

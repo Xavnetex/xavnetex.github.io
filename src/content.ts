@@ -1,8 +1,8 @@
 export const github = "https://github.com/Xavnetex";
 export const email = "haktanyurur0044@gmail.com";
 export const bio = [
-  "I'm Haktan Yürür, a 20-year-old Computer Programming student at İzmir University of Economics. I'm passionate about backend development, cybersecurity, and understanding how software systems work behind the scenes. My goal is to build secure, reliable, and maintainable applications while continuously improving my technical skills.",
-  "Ben Haktan Yürür. İzmir Ekonomi Üniversitesi Bilgisayar Programcılığı bölümünde eğitim alan, backend geliştirme ve siber güvenlik alanlarına ilgi duyan bir yazılım öğrencisiyim. Güvenli, sürdürülebilir ve güvenilir yazılım sistemleri geliştirmeyi hedefliyorum.",
+  "I’m Haktan Yürür, a Computer Programming student at İzmir University of Economics. I love figuring out how software works behind the scenes, solving complex problems and building reliable systems.",
+  "Ben Haktan Yürür. İzmir Ekonomi Üniversitesi’nde Bilgisayar Programcılığı okuyorum. Yazılım sistemlerinin arka planda nasıl çalıştığını anlamayı, karmaşık problemleri çözmeyi ve güvenilir sistemler geliştirmeyi seviyorum.",
 ];
 export const timeline = [
   [

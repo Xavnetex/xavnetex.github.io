@@ -665,3 +665,9 @@ dialog a:hover,
 dialog a:focus-visible {
   background: #172844;
 }
+
+.purpose {
+  max-width: 64ch;
+  margin: 2rem 0 0 auto;
+  font-size: clamp(17px, 1.35vw, 26px);
+}
