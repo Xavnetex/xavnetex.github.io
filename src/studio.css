@@ -169,3 +169,42 @@
 #home:not([data-hidden]) .bottom:focus-within {
   opacity: 1;
 }
+
+:lang(tr) .glass h1 {
+  font-size: 5.1cqw;
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .glass {
+    padding-bottom: 1%;
+  }
+  .signature {
+    width: 5cqw;
+    margin-bottom: 1.5cqw;
+  }
+  .glass h2 {
+    margin: 1.3cqw 0;
+    max-width: 90%;
+  }
+  .glass p {
+    max-width: 84%;
+  }
+}
+@media (max-width: 720px) and (min-aspect-ratio: 2/3) and (orientation: portrait) {
+  .signature {
+    display: none;
+  }
+  .glass h2 {
+    font-size: 2.35cqw;
+  }
+  .glass p {
+    font-size: 1.9cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rig {
+    transform: translate(-50%, -44%);
+  }
+}
+#home:not(.onstage) .mouse:before {
+  animation-play-state: paused;
+}

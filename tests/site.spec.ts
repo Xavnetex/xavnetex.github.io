@@ -46,8 +46,9 @@ test("local assets, HTTP headers and links", async ({ request, page }) => {
   expect(headers["x-frame-options"]).toBe("DENY");
   for (const url of [
     "/robots.txt",
-    "/core.webp",
-    "/core-800.webp",
+    "/studio-2400.webp",
+    "/studio-1200.webp",
+    "/blade.svg",
     "/hy.svg",
     "/og.jpg",
   ])
@@ -60,6 +61,7 @@ test("local assets, HTTP headers and links", async ({ request, page }) => {
     else
       expect([
         "https://github.com/Xavnetex",
+        "https://github.com/Xavnetex/PassHolder",
         "mailto:haktanyurur0044@gmail.com",
       ]).toContain(href);
     if ((await link.getAttribute("target")) === "_blank")
@@ -218,9 +220,9 @@ test("responsive layout and collision checks in both languages", async ({
                 .join(", "),
           );
         for (const selector of [
-          ".actions a",
-          ".hero p",
-          ".hero h2",
+          ".glass h1",
+          ".glass p",
+          ".glass h2",
           ".bar a",
           ".bar button",
           "footer a",
@@ -237,13 +239,18 @@ test("responsive layout and collision checks in both languages", async ({
               problems.push(selector);
           });
         }
-        const btn = document.querySelector(".actions")!.getBoundingClientRect();
-        const art = document.querySelector(".art")!.getBoundingClientRect();
-        if (
-          btn.bottom > art.y + art.height * 0.1 &&
-          btn.right > art.x + art.width * 0.16
-        )
-          problems.push("hero image and actions");
+        const glass = document.querySelector(".glass")!.getBoundingClientRect();
+        for (const child of document.querySelectorAll(".glass > *")) {
+          if (!child.getClientRects().length) continue;
+          const rect = child.getBoundingClientRect();
+          if (
+            rect.top < glass.top - 1 ||
+            rect.bottom > glass.bottom + 1 ||
+            rect.left < glass.left - 1 ||
+            rect.right > glass.right + 1
+          )
+            problems.push("outside monitor: " + child.tagName);
+        }
         return problems;
       });
       expect.soft(errors, width + "x" + height + " tr=" + tr).toEqual([]);
@@ -284,4 +291,35 @@ test("axe WCAG A and AA for desktop and mobile", async ({ page }) => {
       )
       .toEqual([]);
   }
+});
+
+test("mobile zoom reverses and keeps the screen centered", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const screen = page.locator(".glass");
+  await scene(page, "home", 0.62);
+  const box = (await screen.boundingBox())!;
+  expect(box.x).toBeLessThan(0);
+  expect(box.y).toBeLessThan(0);
+  expect(box.y + box.height).toBeGreaterThan(844);
+  await expect(page.locator(".portal")).toHaveCSS("opacity", "1");
+  await scene(page, "home", 0.2);
+  await expect(page.locator("h1")).toBeVisible();
+  await scene(page, "home", 0);
+  expect((await screen.boundingBox())!.width).toBeLessThan(390);
+});
+test("expired session bypasses query and restores success", async ({
+  page,
+}) => {
+  await scene(page, "architecture", 0.72);
+  await expect(page.locator(".readout code")).toContainText("SELECT");
+  await page.locator(".session").click();
+  await expect(page.locator(".flow button").nth(4)).toBeDisabled();
+  await expect(page.locator(".readout code")).toContainText("401");
+  await page.locator(".session").click();
+  await scene(page, "architecture", 0.94);
+  await expect(page.locator(".readout code")).toContainText(
+    '200 · {"name":"Haktan"}',
+  );
+  await expect(page.locator("#projects article")).toHaveCount(1);
+  await expect(page.locator("#road li")).toHaveCount(9);
 });

@@ -16,9 +16,7 @@ export function useMotion(active: (s: string) => void, tr: boolean) {
     const storyHeight = () => document.querySelector("h2.story")!.clientHeight;
     const cursor = document.getElementById("cursor")!;
     let raf = 0,
-      y = scrollY,
-      step = -1,
-      settle = 0;
+      step = -1;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     function render() {
       raf = 0;
@@ -51,15 +49,6 @@ export function useMotion(active: (s: string) => void, tr: boolean) {
           const ease = travel * travel * (3 - 2 * travel);
           rig.style.setProperty("--zoom", String(zoom ** ease));
           s.toggleAttribute("data-hidden", pinned && p > 0.43);
-          s.style.setProperty(
-            "--speed",
-            String(Math.min(1, Math.abs(y - scrollY) / 60)),
-          );
-          clearTimeout(settle);
-          settle = window.setTimeout(
-            () => s.style.setProperty("--speed", "0"),
-            90,
-          );
         }
         if (s.id === "contact" || s.id === "passion")
           s.style.setProperty(
@@ -85,7 +74,7 @@ export function useMotion(active: (s: string) => void, tr: boolean) {
           }
         }
       }
-      y = scrollY;
+
       active(id === "passion" ? "about" : id === "road" ? "projects" : id);
     }
     function schedule() {
@@ -120,7 +109,6 @@ export function useMotion(active: (s: string) => void, tr: boolean) {
     addEventListener("resize", schedule);
     addEventListener("pointermove", pointer);
     return () => {
-      clearTimeout(settle);
       observer.disconnect();
       motion.removeEventListener("change", schedule);
       cancelAnimationFrame(raf);
@@ -261,6 +249,7 @@ export function drawNetwork(canvas: HTMLCanvasElement) {
   }
   const observer = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
+    section.classList.toggle("onstage", visible);
     schedule();
   });
   const changes = new MutationObserver(schedule);

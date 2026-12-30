@@ -118,6 +118,14 @@ function Contact({ tr }: { tr: boolean }) {
           {[0, 1, 2].map((i) => (
             <img key={i} alt="" width="64" height="42" src="/hy.svg" />
           ))}
+          <img
+            className="seal"
+            loading="lazy"
+            width="400"
+            height="500"
+            src="/blade.svg"
+            alt=""
+          />
         </div>
         <div className="eyebrow">10 / {tr ? "İletişim" : "Contact"}</div>
         <h2>

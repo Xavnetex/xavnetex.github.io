@@ -39,7 +39,7 @@ Derleme önce TypeScript denetimini çalıştırır. Ardından Vite statik dosya
 | `src/responsive.css` | Ekran boyutları, yatay telefonlar ve azaltılmış hareket |
 | `public/` | Monogram, iki WebP boyutu, paylaşım görseli, robots.txt, lisanslar ve HTTP başlıkları |
 
-Ana sahnedeki özel WebP çizimi kaydırmayla Canvas üzerinde gerçek zamanlı çizilen üç boyutlu bir düğüm ağına dönüşür. WebGL gerekmez. Kamera ve küplerin koordinatları JavaScript ile hesaplanır. CSS sticky sahneleri tarayıcının doğal kaydırmasını kullanır. Görünmeyen ağın çizimi durur. Küçük ekranlarda küp sayısı ve çizim sıklığı düşer. Kısa ekranlarda ve hareket azaltma tercihinde sabitleme kaldırılır.
+Ana sahnedeki özel WebP çizimi kaydırmayla Canvas üzerinde gerçek zamanlı çizilen üç boyutlu bir düğüm ağına dönüşür. WebGL gerekmez. Kamera ve küplerin koordinatları JavaScript ile hesaplanır. CSS sticky sahneleri tarayıcının doğal kaydırmasını kullanır. Görünmeyen ağın çizimi durur. Küçük ekranlarda küp sayısı düşer. Canvas çözünürlüğü kare sürelerine göre ayarlanır. Hareket azaltma tercihinde sabitleme kaldırılır.
 
 Inter, Space Grotesk ve JetBrains Mono Fontsource paketlerinden yerel olarak sunulur. Arayüz simgelerinde Lucide kullanılır. Lisans metinleri `public/licenses.txt` içindedir.
 
@@ -47,14 +47,14 @@ Inter, Space Grotesk ve JetBrains Mono Fontsource paketlerinden yerel olarak sun
 
 - **Ctrl veya Cmd + K** bölüm aramasını açar. Ok tuşlarıyla seçim yapın, Enter ile gidin ve Escape ile kapatın.
 - **Teknolojiler** bölümünde düğümlere dokunun, fareyle üzerine gelin veya Tab ile odaklanın.
-- **Backend mimarisi** örnek bir profil isteğini gösterir. Kaydırma ve adım düğmeleri aynı akışı kontrol eder. Gerçek istek gönderilmez.
+- **Backend mimarisi** örnek bir profil isteğini gösterir. Kaydırma ve adım düğmeleri aynı akışı kontrol eder. Süresi dolmuş oturum seçeneğiyle 401 yanıtını inceleyebilirsiniz. Gerçek istek gönderilmez.
 - **Siber güvenlik** bölümünde her ilke için açıklama seçilebilir. Şifreleme ve bütünlük işaretleri kavramsal görselleştirmelerdir.
-- **Terminal** yalnızca `help`, `about`, `skills`, `projects`, `education`, `github`, `contact`, `clear` ve `whoami` komutlarını tanır. Tab tek eşleşmeyi tamamlar. Yukarı ve aşağı oklar geçici komut geçmişinde gezinir. `projects` ve `github` aynı profil bağlantısını verir.
+- **Terminal** yalnızca `help`, `about`, `skills`, `projects`, `education`, `github`, `contact`, `clear` ve `whoami` komutlarını tanır. Tab tek eşleşmeyi tamamlar. Yukarı ve aşağı oklar geçici komut geçmişinde gezinir. `projects` proje bölümüne, `github` profile yönlendirir.
 - **İletişim** bölümünden e-posta istemcisini açabilir veya adresi kopyalayabilirsiniz. Pano erişimi için HTTPS ya da localhost önerilir.
 
 ## Güvenlik ve gizlilik
 
-İçerik React metin düğümleri olarak gösterilir. Terminalde en fazla 80 karakter alınır. Komutlar işletim sistemine iletilmez. Geçmiş yalnızca bellekte tutulur. Dil tercihi `localStorage` içinde, giriş animasyonu bilgisi `sessionStorage` içinde saklanır. Tarayıcı depolamayı kapatırsa site yine açılır. Analitik ve izleme kodu yoktur.
+İçerik React metin düğümleri olarak gösterilir. Terminalde en fazla 80 karakter alınır. Komutlar işletim sistemine iletilmez. Geçmiş yalnızca bellekte tutulur. Dil tercihi `localStorage` içinde saklanır. Tarayıcı depolamayı kapatırsa site yine açılır. Analitik ve izleme kodu yoktur.
 
 `public/_headers` betikleri aynı kaynakla sınırlar. Satır içi stil izni, animasyonlar için hesaplanan CSS değişkenleri içindir. Vite önizlemesi aynı HTTP başlıklarını kullanır. Yerel geliştirme sunucusu için üretim başlıkları uygulanmaz.
 
