@@ -33,69 +33,84 @@ const layers = [
   ["Database", "Veritabanı", "MariaDB"],
 ];
 
+const projects = [
+  {
+    name: "PassHolder",
+    href: "https://github.com/Xavnetex/PassHolder",
+    tags,
+    layers,
+    features,
+    summary: [
+      "A security-focused web application I built for password management and file integrity.",
+      "Parola yönetimi ve dosya bütünlüğü için geliştirdiğim güvenlik odaklı web uygulaması.",
+    ],
+    note: [
+      "Local academic project. Vault encryption runs on the server. Production use requires an independent security review.",
+      "Yerel ders projesi. Kasa sunucu tarafında şifrelenir. Üretim ortamı için bağımsız güvenlik değerlendirmesi gerekir.",
+    ],
+  },
+];
 export function Projects({ tr }: { tr: boolean }) {
   const lang = +tr;
   return (
     <section id="projects" aria-labelledby="projects-heading">
       <div className="container">
-        <div className="eyebrow">{tr ? "Seçili çalışma" : "Selected work"}</div>
+        <div className="eyebrow">
+          08 / {tr ? "Seçili çalışma" : "Selected work"}
+        </div>
         <h2 id="projects-heading">
-          {tr ? "Fikirden çalışan sisteme" : "From idea to working system"}
+          {tr ? "Neler geliştiriyorum" : "What I build"}
           <em>.</em>
         </h2>
-        <article className="project-card">
-          <div className="project-overview">
-            <div className="project-summary">
-              <span className="project-index">
-                01 / {tr ? "ÖNE ÇIKAN PROJE" : "FEATURED PROJECT"}
-              </span>
-              <h3>PassHolder</h3>
-              <p>
-                {tr
-                  ? "Parola yönetimi ve dosya bütünlüğü için geliştirdiğim güvenlik odaklı web uygulaması."
-                  : "A security-focused web application I built for password management and file integrity."}
-              </p>
-              <ul className="project-tags">
-                {tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-              <a
-                className="project-link"
-                href="https://github.com/Xavnetex/PassHolder"
-              >
-                {tr ? "Kaynak kodu ve belgeler" : "Source code & documentation"}
-                <ArrowUpRight size={16} />
-              </a>
-            </div>
-            <div className="project-diagram">
-              <span className="project-index">
-                {tr ? "SİSTEM MİMARİSİ" : "SYSTEM ARCHITECTURE"}
-              </span>
-              <ol aria-label={tr ? "Sistem katmanları" : "System layers"}>
-                {layers.map(([en, turkish, technology]) => (
-                  <li key={en}>
-                    <strong>{tr ? turkish : en}</strong>
-                    <span>{technology}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-          <div className="project-features">
-            {features.map((feature) => (
-              <div key={feature.title[0]}>
-                <h4>{feature.title[lang]}</h4>
-                <p>{feature.description[lang]}</p>
+        {projects.map(
+          ({ name, href, summary, tags, layers, features, note }, i) => (
+            <article key={name} className="project-card">
+              <div className="project-overview">
+                <div className="project-summary">
+                  <span className="project-index">
+                    {String(i + 1).padStart(2, "0")} /{" "}
+                    {tr ? "ÖNE ÇIKAN PROJE" : "FEATURED PROJECT"}
+                  </span>
+                  <h3>{name}</h3>
+                  <p>{summary[lang]}</p>
+                  <ul className="project-tags">
+                    {tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <a className="project-link" href={href}>
+                    {tr
+                      ? "Kaynak kodu ve belgeler"
+                      : "Source code & documentation"}
+                    <ArrowUpRight size={16} />
+                  </a>
+                </div>
+                <div className="project-diagram">
+                  <span className="project-index">
+                    {tr ? "SİSTEM MİMARİSİ" : "SYSTEM ARCHITECTURE"}
+                  </span>
+                  <ol aria-label={tr ? "Sistem katmanları" : "System layers"}>
+                    {layers.map(([en, turkish, technology]) => (
+                      <li key={en}>
+                        <strong>{tr ? turkish : en}</strong>
+                        <span>{technology}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               </div>
-            ))}
-          </div>
-          <p className="project-note">
-            {tr
-              ? "Yerel ders projesi. Kasa sunucu tarafında şifrelenir; üretim ortamı için bağımsız güvenlik değerlendirmesi gerekir."
-              : "Local academic project. Vault encryption is server-side; production use requires an independent security review."}
-          </p>
-        </article>
+              <div className="project-features">
+                {features.map((feature) => (
+                  <div key={feature.title[0]}>
+                    <h4>{feature.title[lang]}</h4>
+                    <p>{feature.description[lang]}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="project-note">{note[lang]}</p>
+            </article>
+          ),
+        )}
       </div>
     </section>
   );
