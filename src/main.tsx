@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useMotion, drawNetwork } from "./motion";
 import { Experiences, Terminal } from "./sections";
+import { Projects } from "./projects";
 import { github, email, bio } from "./content";
 import "./style.css";
 import "./scenes.css";
@@ -41,6 +42,7 @@ const ids = [
   "stack",
   "architecture",
   "security",
+  "projects",
   "terminal",
   "contact",
 ];
@@ -94,12 +96,7 @@ function Hero({ tr }: { tr: boolean }) {
           <div className="actions">
             <a
               className="btn primary"
-              aria-label={
-                tr ? "Projelerimi Keşfet — GitHub" : "Explore My Work — GitHub"
-              }
-              href={github}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#projects"
             >
               <Git />
               {tr ? "Projelerimi Keşfet" : "Explore My Work"}
@@ -210,6 +207,7 @@ function App() {
         "Teknolojiler",
         "Mimari",
         "Güvenlik",
+        "Projeler",
         "Terminal",
         "İletişim",
       ]
@@ -219,6 +217,7 @@ function App() {
         "Tech Stack",
         "Architecture",
         "Security",
+        "Projects",
         "Terminal",
         "Contact",
       ];
@@ -354,7 +353,7 @@ function App() {
                 toggle(false);
               }}
             >
-              {names[6]}
+              {names[names.length - 1]}
               <ArrowUpRight />
             </a>
             <button
@@ -375,6 +374,7 @@ function App() {
       <main>
         <Hero tr={tr} />
         <Experiences tr={tr} story={bio[+tr]} />
+        <Projects tr={tr} />
         <Terminal
           tr={tr}
           open={() => {
