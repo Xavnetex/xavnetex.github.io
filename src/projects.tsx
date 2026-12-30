@@ -9,20 +9,6 @@ const projects = [
     en: "Password management and file integrity tools with two-factor authentication, password generation and a personal vault.",
     tr: "İki faktörlü doğrulama, parola üretimi ve kişisel kasa içeren parola yönetimi ve dosya bütünlüğü araçları.",
   },
-  {
-    name: "MatchDebrief",
-    repo: "matchdebrief",
-    tags: ["OOP"],
-    en: "An academic project for Object-Oriented Programming II.",
-    tr: "Nesne Tabanlı Programlama II dersi için geliştirilen akademik proje.",
-  },
-  {
-    name: "Veri-Bilimi",
-    repo: "Veri-Bilimi",
-    tags: [],
-    en: "A repository dedicated to data science.",
-    tr: "Veri bilimi çalışmalarına ayrılmış bir kod deposu.",
-  },
 ];
 
 export function Projects({ tr }: { tr: boolean }) {
