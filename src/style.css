@@ -20,7 +20,7 @@
   --y: 0;
   --progress: 0;
   --p: 0;
-  --speed: 0;
+
   font-family: "Inter Variable", system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
@@ -38,10 +38,7 @@
   pointer-events: none;
   opacity: 0.028;
 }
-.art.static-core img {
-  opacity: 1;
-  transform: scale(calc(1 + var(--p) * 0.24));
-}
+
 ::selection {
   background: #2159c6;
   color: white;
@@ -167,7 +164,6 @@ header {
 .bar,
 .tools,
 nav,
-.actions,
 .bottom,
 footer,
 .mail {
@@ -305,150 +301,9 @@ nav [aria-current]:after {
   background: #245ee1;
   box-shadow: 0 6px 36px #387bff66;
 }
-#home {
-  height: 185svh;
-  position: relative;
-}
-.stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 600px;
-  display: grid;
-  align-items: center;
-  padding-top: calc(var(--header) * 0.65);
-  overflow: clip;
-  isolation: isolate;
-  background:
-    radial-gradient(
-      ellipse 56% 76% at calc(74% + var(--x) * 5%) 49%,
-      #0f2143aa,
-      transparent 70%
-    ),
-    linear-gradient(112deg, #050507 30%, #060911 78%, #050507);
-}
-.stage:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(#719aff0b 1px, transparent 1px),
-    linear-gradient(90deg, #719aff0b 1px, transparent 1px);
-  background-size: 66px 66px;
-  mask-image: radial-gradient(ellipse at 76% 48%, black, transparent 68%);
-}
-.hero {
-  position: relative;
-  z-index: 1;
-  pointer-events: none;
-  transform-origin: 20% 50%;
-  transform: translateY(calc(var(--p) * -18vh)) scale(calc(1 - var(--p) * 0.43));
-  opacity: calc(1 - var(--p) * 2.25);
-}
-.hero > * {
-  pointer-events: auto;
-  width: fit-content;
-}
-#home[data-hidden] .hero,
-#home[data-hidden] .bottom {
-  visibility: hidden;
-}
-.hero .eyebrow {
-  letter-spacing: 0.19em;
-  font-size: clamp(12px, 0.98vw, 18px);
-  color: #78aaff;
-  margin-bottom: clamp(20px, 2.8vh, 40px);
-}
-h1 {
-  font-size: clamp(90px, min(9.55vw, 16.3vh), 192px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  margin-left: -0.055em;
-}
-h1 span {
-  display: block;
-}
-h1 i {
-  font-style: normal;
-  display: inline-block;
-  animation: reveal 0.7s cubic-bezier(0.21, 0.86, 0.35, 1) both;
-}
-h1 span:first-child i:nth-child(3) {
-  margin-right: 0.052em;
-}
-h1 b {
-  color: var(--blue);
-  margin-left: 0.02em;
-}
-.hero h2 {
-  font:
-    550 clamp(20px, 1.81vw, 37px)/1.35 "Inter Variable",
-    sans-serif;
-  letter-spacing: -0.035em;
-  margin-top: clamp(22px, 3.4vh, 46px);
-}
-.hero h2 em {
-  color: #548dff;
-}
-.hero p {
-  margin-top: 9px;
-  letter-spacing: -0.015em;
-  font-size: clamp(16px, 1.29vw, 26px);
-  color: #9da4b3;
-}
-.actions {
-  margin-top: clamp(31px, 4.9vh, 70px);
-  gap: clamp(12px, 1.1vw, 24px);
-}
-.primary svg:first-child {
-  width: 1.35em;
-  height: 1.35em;
-}
 .tools [aria-current] {
   color: var(--accent);
   border-color: var(--accent);
-}
-.art {
-  width: min(57vw, 88vh, 1120px);
-  aspect-ratio: 1;
-  position: absolute;
-  left: calc(50% + var(--width) * 0.279);
-  top: 54%;
-  transform: translate(-50%, -50%)
-    translate3d(
-      calc(var(--p) * var(--width) * -0.28 + var(--x) * -20px),
-      calc(var(--y) * -15px),
-      0
-    );
-  pointer-events: none;
-  mix-blend-mode: screen;
-  opacity: calc(1 - var(--p) * 0.12);
-}
-.art > * {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.art img {
-  mask-image: radial-gradient(ellipse closest-side, #000 74%, transparent 100%);
-  transform: perspective(1200px)
-    rotateY(calc(var(--x) * 10deg + var(--p) * 45deg))
-    rotateX(calc(var(--y) * -10deg)) scale(calc(1 + var(--p) * 1.9));
-  opacity: calc(1.38 - var(--p) * 3.55);
-  animation: float 9s ease-in-out infinite;
-}
-.art canvas {
-  mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent 100%);
-  opacity: calc((var(--p) - 0.08) * 4.5);
-  transform: scale(calc(1.14 + var(--p) * 0.56));
-}
-.glow {
-  background: radial-gradient(circle closest-side, #0572ff70, transparent 70%);
-  opacity: calc(0.16 + var(--speed) * 0.8);
-  transition: opacity 0.28s;
 }
 .bottom {
   position: absolute;
@@ -494,66 +349,6 @@ hr {
   border-radius: 2px;
   background: #66a1ff;
   animation: wheel 2s ease-in-out infinite;
-}
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background: var(--bg);
-  display: flex;
-  align-items: center;
-  gap: 4vw;
-  animation: enter 0.85s both;
-  pointer-events: none;
-}
-.intro img {
-  width: 88px;
-  filter: drop-shadow(0 0 26px #387bff);
-}
-.intro:before,
-.intro:after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right, transparent, #387bff);
-  animation: draw 0.55s;
-}
-.intro:after {
-  rotate: 180deg;
-}
-@keyframes enter {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-@keyframes draw {
-  from {
-    scale: 0 1;
-  }
-}
-@keyframes reveal {
-  from {
-    clip-path: inset(100% -15% -10%);
-    transform: translateY(25%);
-  }
-  to {
-    clip-path: inset(-20% -15% -10%);
-    transform: translateY(0);
-  }
-}
-@keyframes float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -1.45%;
-  }
 }
 @keyframes wheel {
   0%,

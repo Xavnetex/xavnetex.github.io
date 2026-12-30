@@ -1,0 +1,166 @@
+#projects {
+  padding: clamp(72px, 12vh, 160px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.project-card {
+  margin-top: 36px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.project-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.project-summary,
+.project-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(24px, 4vw, 64px);
+}
+
+.project-index {
+  color: var(--accent);
+  font: 12px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.project-summary h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(36px, 5vw, 80px);
+  letter-spacing: -0.05em;
+}
+
+.project-card p {
+  color: var(--secondary);
+  margin: 0;
+  line-height: 1.65;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-tags li {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: 12px var(--mono);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  padding-block: 12px;
+}
+
+.project-diagram {
+  border-left: 1px solid var(--line);
+  background: radial-gradient(
+    ellipse at top right,
+    rgba(56, 123, 255, 0.16),
+    transparent 75%
+  );
+  justify-content: center;
+}
+
+.project-diagram ol {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-diagram li {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.project-diagram li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 24px;
+  background: var(--accent);
+}
+
+.project-diagram li span {
+  color: var(--secondary);
+  font: 12px var(--mono);
+}
+
+.project-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.project-features > div {
+  padding: clamp(20px, 3vw, 40px);
+}
+
+.project-features > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.project-features h4 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 20px;
+}
+
+.project-note {
+  padding: 20px clamp(24px, 4vw, 64px);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .project-overview,
+  .project-features {
+    grid-template-columns: 1fr;
+  }
+
+  .project-diagram,
+  .project-features > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-diagram li {
+    transition:
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .project-diagram li:hover {
+    border-color: var(--accent);
+    transform: translateX(3px);
+  }
+}

@@ -1,3 +1,4 @@
+import { Road } from "./journey";
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -13,14 +14,15 @@ import {
   ChevronDown,
   SquareTerminal,
   Search,
-  UserRound,
 } from "lucide-react";
 import { useMotion, drawNetwork } from "./motion";
 import { Experiences, Terminal } from "./sections";
+import { Projects } from "./projects";
 import { github, email, bio } from "./content";
 import "./style.css";
 import "./scenes.css";
 import "./responsive.css";
+import "./studio.css";
 
 function Git() {
   return (
@@ -38,10 +40,13 @@ function Git() {
 const ids = [
   "home",
   "about",
+  "passion",
   "stack",
   "architecture",
   "security",
+  "projects",
   "terminal",
+  "road",
   "contact",
 ];
 function Hero({ tr }: { tr: boolean }) {
@@ -50,66 +55,43 @@ function Hero({ tr }: { tr: boolean }) {
   return (
     <section id="home">
       <div className="stage">
-        <div className="art" aria-hidden="true">
+        <div className="rig">
           <img
+            className="studio"
+            src="/studio-2400.webp"
+            srcSet="/studio-1200.webp 1200w, /studio-2400.webp 2400w"
+            sizes="(max-width: 720px) 166vw, 112vw"
             fetchPriority="high"
-            srcSet="/core-800.webp 800w, /core.webp 1280w"
-            sizes="(max-width: 820px) min(92vw, 50vh), min(57vw, 88vh, 1120px)"
-            src="/core.webp"
             alt=""
-            width="1280"
-            height="1280"
+            width="2400"
+            height="1333"
           />
-          <canvas ref={canvas} />
-          <div className="glow" />
+          <div className="glass">
+            <img
+              className="signature"
+              src="/hy.svg"
+              alt=""
+              width="64"
+              height="42"
+            />
+            <h1>
+              {tr ? "Merhaba, ben Haktan" : "Hi, I'm Haktan"}
+              <em>.</em>
+            </h1>
+            <h2>
+              Backend {tr ? "Geliştirme" : "Development"} <em>&amp;</em>{" "}
+              {tr ? "Siber Güvenlik" : "Cybersecurity"}
+            </h2>
+            <p>
+              {tr
+                ? "Güvenilir sistemler geliştiriyorum. Önceliğim güvenlik."
+                : "Building reliable systems. Thinking security first."}
+            </p>
+          </div>
         </div>
-        <div className="container hero">
-          <div className="eyebrow">
-            {tr ? "Yazılım Geliştirici" : "Software Developer"}
-          </div>
-          <h1 aria-label="Haktan Yürür">
-            {["HAKTAN", "YÜRÜR"].map((word, i) => (
-              <span key={word}>
-                {[...word].map((c, j) => (
-                  <i
-                    key={j}
-                    style={{ animationDelay: (j + i * 4) * 45 + "ms" }}
-                  >
-                    {c}
-                  </i>
-                ))}
-                {i === 1 && <b>.</b>}
-              </span>
-            ))}
-          </h1>
-          <h2>
-            Backend {tr ? "Geliştirme" : "Development"} <em>&</em>{" "}
-            {tr ? "Siber Güvenlik" : "Cybersecurity"}
-          </h2>
-          <p>
-            {tr
-              ? "Güvenilir sistemler geliştiriyorum. Önceliğim güvenlik."
-              : "Building reliable systems. Thinking security first."}
-          </p>
-          <div className="actions">
-            <a
-              className="btn primary"
-              aria-label={
-                tr ? "Projelerimi Keşfet — GitHub" : "Explore My Work — GitHub"
-              }
-              href={github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Git />
-              {tr ? "Projelerimi Keşfet" : "Explore My Work"}
-              <ArrowUpRight />
-            </a>
-            <a className="btn" href="#about">
-              <UserRound />
-              {tr ? "Hakkımda" : "About Me"}
-            </a>
-          </div>
+        <div className="portal" aria-hidden="true">
+          <canvas ref={canvas} />
+          <span>{tr ? "Dünyama hoş geldin" : "Enter my world"}</span>
         </div>
         <div className="bottom container">
           <a href="#about">
@@ -136,14 +118,25 @@ function Contact({ tr }: { tr: boolean }) {
           {[0, 1, 2].map((i) => (
             <img key={i} alt="" width="64" height="42" src="/hy.svg" />
           ))}
+          <img
+            className="seal"
+            loading="lazy"
+            width="400"
+            height="500"
+            src="/blade.svg"
+            alt=""
+          />
         </div>
-        <div className="eyebrow">{tr ? "İletişim" : "Contact"}</div>
+        <div className="eyebrow">10 / {tr ? "İletişim" : "Contact"}</div>
         <h2>
-          {tr
-            ? "Birlikte güvenli sistemler geliştirelim"
-            : "Let's Build Something Secure"}
+          {tr ? "Üretmeye devam edeceğim" : "I will keep building"}
           <em>.</em>
         </h2>
+        <p className="endline">
+          {tr
+            ? "Tutkuyla şekillendim. Dayanmak için inşa edildim."
+            : "Forged by passion. Built to endure."}
+        </p>
         <div className="mail">
           <a href={"mailto:" + email}>{email}</a>
           <button
@@ -186,9 +179,9 @@ function Contact({ tr }: { tr: boolean }) {
     </section>
   );
 }
-function preference(key: "lang" | "visited", value?: string) {
+function preference(key: "lang", value?: string) {
   try {
-    const store = key === "lang" ? localStorage : sessionStorage;
+    const store = localStorage;
     if (value !== undefined) store.setItem("hy:" + key, value);
     return store.getItem("hy:" + key);
   } catch {
@@ -202,31 +195,36 @@ function App() {
     [lang, choose] = useState(false),
     [query, search] = useState("");
   const palette = useRef<HTMLDialogElement>(null);
-  const [intro] = useState(() => !preference("visited") && !location.hash);
+
   const names = tr
     ? [
         "Ana Sayfa",
         "Hakkımda",
+        "Hikâyem",
         "Teknolojiler",
         "Mimari",
         "Güvenlik",
+        "Projeler",
         "Terminal",
+        "Hedeflerim",
         "İletişim",
       ]
     : [
         "Home",
         "About",
+        "My story",
         "Tech Stack",
         "Architecture",
         "Security",
+        "Projects",
         "Terminal",
+        "Goals",
         "Contact",
       ];
   useMotion(setActive, tr);
   useEffect(() => {
     document.documentElement.lang = tr ? "tr" : "en";
     preference("lang", document.documentElement.lang);
-    preference("visited", "1");
   }, [tr]);
   useEffect(() => {
     if (menu)
@@ -298,11 +296,6 @@ function App() {
   ));
   return (
     <>
-      {intro && (
-        <div className="intro" aria-hidden="true">
-          <img src="/hy.svg" alt="" height="42" width="64" />
-        </div>
-      )}
       <a className="skip" href="#about">
         {tr ? "İçeriğe geç" : "Skip intro"}
       </a>
@@ -315,7 +308,11 @@ function App() {
           >
             <img src="/hy.svg" alt="" height="42" width="50" />
           </a>
-          <nav className={menu ? "open" : ""}>{links}</nav>
+          <nav className={menu ? "open" : ""}>
+            {links.filter(
+              (link) => !["passion", "road"].includes(String(link.key)),
+            )}
+          </nav>
           <div className="tools">
             <button
               aria-label={tr ? "TR — Dil" : "EN — Language"}
@@ -354,7 +351,7 @@ function App() {
                 toggle(false);
               }}
             >
-              {names[6]}
+              {names[names.length - 1]}
               <ArrowUpRight />
             </a>
             <button
@@ -375,6 +372,7 @@ function App() {
       <main>
         <Hero tr={tr} />
         <Experiences tr={tr} story={bio[+tr]} />
+        <Projects tr={tr} />
         <Terminal
           tr={tr}
           open={() => {
@@ -382,6 +380,7 @@ function App() {
             palette.current?.showModal();
           }}
         />
+        <Road tr={tr} />
         <Contact tr={tr} />
       </main>
       <dialog
