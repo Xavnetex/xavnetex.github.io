@@ -24,7 +24,8 @@
 }
 .studio {
   width: 100%;
-  height: 100%;
+  height: auto;
+  display: block;
   mask-image:
     linear-gradient(transparent, #000 14%, #000 92%, transparent),
     linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
@@ -94,7 +95,6 @@
 @media (max-aspect-ratio: 6/5) {
   .rig {
     width: min(159vw, 175svh);
-    height: min(112vw, 82svh);
   }
   .glass h1 {
     font-size: 6.2cqw;
@@ -110,20 +110,21 @@
 @media (max-width: 720px) and (orientation: portrait) {
   .rig {
     width: 166vw;
-    height: min(145vw, 71svh);
+  }
+  .glass {
+    padding-bottom: 1%;
   }
   .signature {
-    width: 6cqw;
-    margin-bottom: 3cqw;
+    display: none;
   }
   .glass h2 {
-    font-size: 2.9cqw;
-    max-width: 80%;
-    margin: 2cqw 0;
+    font-size: 2.65cqw;
+    margin: 1.1cqw 0;
   }
   .glass p {
     font-size: 2.2cqw;
-    max-width: 75%;
+    max-width: 84%;
+    text-wrap: balance;
   }
 }
 @media (max-height: 500px) {
@@ -172,33 +173,6 @@
 
 :lang(tr) .glass h1 {
   font-size: 5.1cqw;
-}
-@media (max-width: 720px) and (orientation: portrait) {
-  .glass {
-    padding-bottom: 1%;
-  }
-  .signature {
-    width: 5cqw;
-    margin-bottom: 1.5cqw;
-  }
-  .glass h2 {
-    margin: 1.3cqw 0;
-    max-width: 90%;
-  }
-  .glass p {
-    max-width: 84%;
-  }
-}
-@media (max-width: 720px) and (min-aspect-ratio: 2/3) and (orientation: portrait) {
-  .signature {
-    display: none;
-  }
-  .glass h2 {
-    font-size: 2.35cqw;
-  }
-  .glass p {
-    font-size: 1.9cqw;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .rig {

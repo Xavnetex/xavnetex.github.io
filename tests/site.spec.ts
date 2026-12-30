@@ -239,6 +239,14 @@ test("responsive layout and collision checks in both languages", async ({
               problems.push(selector);
           });
         }
+        const studio = document.querySelector<HTMLImageElement>(".studio")!;
+        if (
+          Math.abs(
+            studio.clientWidth / studio.clientHeight -
+              studio.naturalWidth / studio.naturalHeight,
+          ) > 0.01
+        )
+          problems.push("distorted studio");
         const glass = document.querySelector(".glass")!.getBoundingClientRect();
         for (const child of document.querySelectorAll(".glass > *")) {
           if (!child.getClientRects().length) continue;
