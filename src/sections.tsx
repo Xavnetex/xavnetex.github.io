@@ -262,6 +262,7 @@ function output(cmd: string, tr: boolean) {
     case "skills":
       return tech.map(([n]) => n).join(" · ");
     case "projects":
+      return <a href="#projects">{tr ? "Projelerim" : "Selected projects"}</a>;
     case "github":
       return <a href={github}>{github}</a>;
     case "education":
